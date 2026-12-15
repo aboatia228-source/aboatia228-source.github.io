@@ -388,6 +388,59 @@
     </div>
   </section>
 
+  <section class="section shots" id="shots" aria-labelledby="shotsTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">شاشات من التطبيق</span>
+        <h2 class="h2" id="shotsTitle">شوف البرنامج وهو شغال</h2>
+        <p class="lead">الشاشات دي مأخوذة من نسخة التليفون نفسها، على بيانات تجريبية: موكلين وقضايا وجلسات وهميين، مفيش أي بيانات مكتب حقيقي.</p>
+      </div>
+
+      <div class="carousel reveal" data-carousel aria-roledescription="عارض صور" aria-label="شاشات التطبيق">
+        <div class="carousel__bar">
+          <button class="carousel__nav" type="button" data-carousel-prev aria-label="الشاشة السابقة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel__dots" data-carousel-dots role="tablist" aria-label="اختيار الشاشة"></div>
+          <button class="carousel__nav" type="button" data-carousel-next aria-label="الشاشة التالية">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="carousel__viewport" data-carousel-viewport tabindex="0" aria-live="polite">
+          <ul class="carousel__track" data-carousel-track>
+            <li class="carousel__slide" role="group" aria-roledescription="شاشة" aria-label="١ من ٦">
+              <div class="carousel__frame"><img src="assets/img/app/home.png" width="360" height="900" alt="الشاشة الرئيسية: جلسات النهاردة والمواعيد والتحصيل" loading="lazy" decoding="async"></div>
+              <div class="carousel__text"><h3>الرئيسية</h3><p>لوحة اليوم: الجلسات والمواعيد والتحصيل في نظرة واحدة.</p></div>
+            </li>
+            <li class="carousel__slide" role="group" aria-roledescription="شاشة" aria-label="٢ من ٦">
+              <div class="carousel__frame"><img src="assets/img/app/clients.png" width="360" height="900" alt="شاشة الموكلين: دليل الموكلين وملفاتهم" loading="lazy" decoding="async"></div>
+              <div class="carousel__text"><h3>الموكلون</h3><p>ملف كل موكل: بياناته وقضاياه ومستنداته.</p></div>
+            </li>
+            <li class="carousel__slide" role="group" aria-roledescription="شاشة" aria-label="٣ من ٦">
+              <div class="carousel__frame"><img src="assets/img/app/cases.png" width="360" height="900" alt="شاشة القضايا: جدول القضايا وملفات المكتب" loading="lazy" decoding="async"></div>
+              <div class="carousel__text"><h3>القضايا</h3><p>كل قضية برقمها ومحكمتها وموكلها وخصمها.</p></div>
+            </li>
+            <li class="carousel__slide" role="group" aria-roledescription="شاشة" aria-label="٤ من ٦">
+              <div class="carousel__frame"><img src="assets/img/app/sessions.png" width="360" height="900" alt="شاشة الجلسات: التقويم ورول الجلسات" loading="lazy" decoding="async"></div>
+              <div class="carousel__text"><h3>الجلسات</h3><p>التقويم ورول الجلسات مرتّب بالأسبوع والمحكمة.</p></div>
+            </li>
+            <li class="carousel__slide" role="group" aria-roledescription="شاشة" aria-label="٥ من ٦">
+              <div class="carousel__frame"><img src="assets/img/app/library.png" width="360" height="900" alt="شاشة الموسوعة القانونية والفرع المدني مفتوح" loading="lazy" decoding="async"></div>
+              <div class="carousel__text"><h3>الموسوعة القانونية</h3><p>ثمانية فروع، والفرع المدني مفتوح على صيغه ودفوعه.</p></div>
+            </li>
+            <li class="carousel__slide" role="group" aria-roledescription="شاشة" aria-label="٦ من ٦">
+              <div class="carousel__frame"><img src="assets/img/app/assistant.png" width="360" height="900" alt="شاشة الذكاء القضائي: استوديو الصياغة والإعلانات والموسوعة" loading="lazy" decoding="async"></div>
+              <div class="carousel__text"><h3>المساعد القضائي</h3><p>استوديو الصياغة والإعلانات والموسوعة في شاشة واحدة.</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <p class="carousel__note">الشاشات ببيانات تجريبية للعرض بس.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section day" id="day" aria-labelledby="dayTitle">
     <div class="wrap">
       <div class="section-head reveal">
@@ -499,6 +552,119 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var roots = document.querySelectorAll('[data-carousel]');
+  Array.prototype.forEach.call(roots, function(root){
+    var viewport = root.querySelector('[data-carousel-viewport]');
+    var track = root.querySelector('[data-carousel-track]');
+    var dotsBox = root.querySelector('[data-carousel-dots]');
+    var prev = root.querySelector('[data-carousel-prev]');
+    var next = root.querySelector('[data-carousel-next]');
+    if(!viewport || !track) return;
+    var slides = Array.prototype.slice.call(track.children);
+    if(!slides.length) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var index = 0, timer = null, paused = false, inView = false, resumeTimer = null;
+    var DELAY = 5200;
+
+    function centerDelta(i){
+      var vr = viewport.getBoundingClientRect();
+      var sr = slides[i].getBoundingClientRect();
+      return (sr.left + sr.width/2) - (vr.left + vr.width/2);
+    }
+    function go(i, smooth){
+      index = (i + slides.length) % slides.length;
+      viewport.scrollTo({left: viewport.scrollLeft + centerDelta(index), behavior: (smooth === false || reduced.matches) ? 'auto' : 'smooth'});
+      sync();
+    }
+    function sync(){
+      Array.prototype.forEach.call(dotsBox.children, function(dot, i){
+        dot.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        dot.tabIndex = i === index ? 0 : -1;
+      });
+    }
+    var startScroll = null;
+    function step(){
+      if(slides.length < 2) return 1;
+      var a = slides[0].getBoundingClientRect(), b = slides[1].getBoundingClientRect();
+      var d = Math.abs(b.left - a.left);
+      return d || a.width || 1;
+    }
+    function nearest(){
+      if(startScroll === null) startScroll = viewport.scrollLeft;
+      var i = Math.round(Math.abs(viewport.scrollLeft - startScroll) / step());
+      if(i < 0) i = 0;
+      if(i > slides.length - 1) i = slides.length - 1;
+      return i;
+    }
+    function tick(){
+      if(paused || !inView || document.hidden) return;
+      go(index + 1);
+    }
+    function start(){
+      stop();
+      if(reduced.matches) return;
+      timer = window.setInterval(tick, DELAY);
+    }
+    function stop(){ if(timer){ window.clearInterval(timer); timer = null; } }
+    function hold(){
+      paused = true;
+      if(resumeTimer){ window.clearTimeout(resumeTimer); resumeTimer = null; }
+      resumeTimer = window.setTimeout(function(){ paused = false; resumeTimer = null; }, 9000);
+    }
+
+    slides.forEach(function(s, i){
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel__dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', 'الشاشة ' + (i + 1));
+      dot.addEventListener('click', function(){ go(i); hold(); });
+      dotsBox.appendChild(dot);
+    });
+    sync();
+
+    if(prev) prev.addEventListener('click', function(){ go(index - 1); hold(); });
+    if(next) next.addEventListener('click', function(){ go(index + 1); hold(); });
+
+    viewport.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowLeft'){ go(index + 1); hold(); e.preventDefault(); }
+      else if(e.key === 'ArrowRight'){ go(index - 1); hold(); e.preventDefault(); }
+    });
+
+    var scrollIdle = null;
+    function settle(){ index = nearest(); sync(); }
+    viewport.addEventListener('scroll', function(){
+      if(scrollIdle) window.clearTimeout(scrollIdle);
+      scrollIdle = window.setTimeout(settle, 160);
+    }, {passive:true});
+    viewport.addEventListener('scrollend', settle);
+
+    ['pointerenter','focusin'].forEach(function(ev){ root.addEventListener(ev, function(){ paused = true; stop(); }); });
+    ['pointerleave','focusout'].forEach(function(ev){ root.addEventListener(ev, function(){ paused = false; start(); }); });
+    ['touchstart','pointerdown'].forEach(function(ev){ viewport.addEventListener(ev, hold, {passive:true}); });
+
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ inView = en.isIntersecting; });
+        if(inView){ start(); } else { stop(); }
+      }, {threshold:0.25}).observe(root);
+    } else {
+      inView = true;
+      start();
+    }
+
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){ stop(); } else if(inView){ start(); }
+    });
+
+    window.addEventListener('resize', function(){ go(index, false); });
+    go(0, false);
+  });
+})();
+</script>
 
 <script src="assets/js/main.js" defer></script>
 </body>
