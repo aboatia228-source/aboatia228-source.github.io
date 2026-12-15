@@ -666,3 +666,25 @@ body.is-draft .mobile-menu a.draft-only{display:block}
   .carousel__text p{font-size:15.5px}
 }
 @media(min-width:768px){.carousel__slide img{max-height:min(72vh,640px)}}
+
+/* desktop (computer) slides inside the shots carousel */
+.carousel__slide.carousel__slide--wide{grid-template-columns:minmax(0,1fr);row-gap:16px;align-content:start;justify-items:center}
+.carousel__slide--wide .carousel__frame{max-width:min(100%,940px);margin-inline:auto}
+.carousel__slide--wide .carousel__frame img{
+  width:100%;height:auto;max-width:100%;max-height:none;
+  border-radius:14px;border:1px solid var(--line);
+  box-shadow:0 18px 44px -28px rgba(12,26,48,.55);
+}
+.carousel__slide--wide .carousel__text{max-width:52ch;margin-inline:auto;text-align:center}
+@media(max-width:520px){
+  .carousel__slide--wide .carousel__frame img{border-radius:10px}
+  .carousel__slide--wide .carousel__text h3{font-size:16.5px}
+  .carousel__slide--wide .carousel__text p{font-size:13.5px}
+}
+
+/* داخل البرنامج — لقطات حقيقية */
+.showcase__shot{
+  width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 24px 60px -34px rgba(0,0,0,.85);background:#fff;
+}
+.showcase__col .showcase__shot--phone{width:min(258px,80vw);border-radius:22px}
