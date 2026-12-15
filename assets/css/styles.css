@@ -532,3 +532,13 @@ body.is-draft .mobile-menu a.draft-only{display:block}
 @media(min-width:900px){.portrait__frame{aspect-ratio:2/3;width:min(380px,100%)}}
 .portrait__frame img{object-position:50% 50%}
 @media(max-width:899px){.launch__mark{display:none}}
+/* ---------- بانر المكتب في الهيرو (صورة عريضة، بدون قص) ---------- */
+.portrait--banner{width:100%}
+.hero--office{padding-bottom:28px}
+.portrait--banner .portrait__frame{
+  width:100%;aspect-ratio:1439/672;border-radius:22px;
+  box-shadow:0 0 0 5px rgba(230,179,37,.10),0 30px 60px -22px rgba(0,0,0,.55);
+}
+.portrait--banner .portrait__frame img{object-fit:cover;object-position:50% 50%}
+@media(min-width:900px){.hero--office .hero-in{grid-template-columns:1fr;gap:34px}.hero--office .hero__copy{max-width:760px}}
+@media(max-width:899px){.portrait--banner .portrait__frame{aspect-ratio:1439/672;border-radius:16px}}
