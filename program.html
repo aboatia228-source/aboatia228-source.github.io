@@ -670,19 +670,13 @@
         dot.tabIndex = i === index ? 0 : -1;
       });
     }
-    var startScroll = null;
-    function step(){
-      if(slides.length < 2) return 1;
-      var a = slides[0].getBoundingClientRect(), b = slides[1].getBoundingClientRect();
-      var d = Math.abs(b.left - a.left);
-      return d || a.width || 1;
-    }
     function nearest(){
-      if(startScroll === null) startScroll = viewport.scrollLeft;
-      var i = Math.round(Math.abs(viewport.scrollLeft - startScroll) / step());
-      if(i < 0) i = 0;
-      if(i > slides.length - 1) i = slides.length - 1;
-      return i;
+      var best = 0, bestD = Infinity;
+      for(var i = 0; i < slides.length; i++){
+        var d = Math.abs(centerDelta(i));
+        if(d < bestD){ bestD = d; best = i; }
+      }
+      return best;
     }
     function tick(){
       if(paused || !inView || document.hidden) return;
